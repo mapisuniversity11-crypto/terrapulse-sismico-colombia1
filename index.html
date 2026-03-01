@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TERRAPULSE | Donde los datos se transforman en comprensión</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css?v=4.0">
+</head>
+
+<body>
+
+    <!-- NAVBAR HORIZONTAL SUPERIOR -->
+    <header id="top-navbar">
+        <div class="brand">
+            <h1>TERRAPULSE</h1>
+            <p style="margin-bottom:0">Ecosistema IA</p>
+        </div>
+
+        <nav class="nav-horizontal">
+            <button class="nav-btn active" onclick="showSection('home', this)">Inicio</button>
+            <button class="nav-btn" onclick="showSection('contexto', this)">F1: Problema</button>
+            <button class="nav-btn" onclick="showSection('eda', this)">F2: EDA</button>
+            <button class="nav-btn" onclick="showSection('prep', this)">F3: Prep.</button>
+            <button class="nav-btn" onclick="showSection('modelado', this)">F4: Modelo</button>
+            <button class="nav-btn" onclick="showSection('especifico', this)">F5: Hallazgos</button>
+            <button class="nav-btn" onclick="showSection('viz', this)">F6: Centro de Mando</button>
+            <button class="nav-btn" onclick="showSection('conclusiones', this)">F7: Conclusiones</button>
+        </nav>
+    </header>
+
+    <main id="container">
+
+        <!-- Langing Page: HOME -->
+        <section id="home" class="content-section active home-landing">
+            <div class="home-content">
+                <h1 class="glitch-title" data-text="TERRAPULSE">TERRAPULSE</h1>
+                <p class="tagline">Donde los datos se transforman en comprensión.</p>
+                <div class="scroll-indicator" onclick="document.querySelector('.nav-btn:nth-child(2)').click()">
+                    <span>Comenzar</span>
+                    <div class="arrow-down">↓</div>
+                </div>
+            </div>
+
+            <!-- Efecto Decorativo de Fondo -->
+            <div class="bg-radar-pulse"></div>
+        </section>
+
+        <!-- FASE 1: CONTEXTO (BUSINESS UNDERSTANDING) -->
+        <section id="contexto" class="content-section">
+            <span class="tag">Fase 1: Entendimiento del Negocio</span>
+            <h2>Definición del <br><span style="color:var(--accent)">Problema y Objetivos</span></h2>
+
+            <div class="infobox" style="border-left: 4px solid var(--danger);">
+                <h3 style="color:var(--danger)">La Problemática del Negocio</h3>
+                <p>El análisis de la actividad sísmica suele centrarse en la frecuencia de eventos registrados dentro de
+                    una región determinada. Sin embargo, este enfoque puede resultar limitado, ya que el número de
+                    sismos no necesariamente refleja la energía total liberada por dichos eventos. La pregunta que
+                    detona este proyecto es analítica y operativa:</p>
+                <p
+                    style="font-size: 1.1rem; color: white; border-left: 2px solid var(--accent); padding-left: 15px; margin: 15px 0;">
+                    <i>"¿Es capaz un modelo de aprendizaje no supervisado de identificar patrones regionales de
+                        sismicidad en Colombia utilizando únicamente las variables instrumentales de los eventos
+                        sísmicos (latitud, longitud, profundidad y magnitud)?"</i>
+                </p>
+                <p style="margin-bottom: 0;">Se requiere una transición hacia metodologías basadas en datos empíricos
+                    que permitan a las entidades de socorro priorizar sus esfuerzos.</p>
+            </div>
+
+            <div class="grid-stats">
+                <div class="infobox highlight-card card-yellow" style="margin-bottom: 0;">
+                    <h3>El Objetivo Principal del Proyecto</h3>
+                    <p style="font-size: 1.05rem; font-weight: 300; line-height: 1.6;">
+                        Desarrollar un <b>modelo de Machine Learning no supervisado</b> capaz de identificar y agrupar
+                        automáticamente las zonas sísmicas diferenciadas en Colombia, clasificándolas rigurosamente por
+                        su <b>nivel de riesgo destructivo real basado en la energía liberada</b> (Severidad), utilizando
+                        únicamente las características instrumentales de los sismos (Latitud, Longitud, Profundidad y
+                        Magnitud).
+                    </p>
+                </div>
+
+                <div class="infobox highlight-card card-cyan" style="margin-bottom: 0;">
+                    <h3>El Público Objetivo</h3>
+                    <p style="font-size: 0.95rem; line-height: 1.6;">Esta solución está diseñada específicamente para:
+                    </p>
+                    <ul style="margin-left: 1.5rem; color: #aaa; font-size: 0.9rem; line-height: 1.6;">
+                        <li><b>Servicio Geológico Colombiano (SGC):</b> Para validar y descubrir patrones ocultos de
+                            sismicidad.</li>
+                        <li><b>Gestión del Riesgo (UNGRD):</b> Para enfocar recursos operativos y sistemas de alerta
+                            temprana exclusivamente en los clústeres de energía letaL.</li>
+                        <li><b>Comunidad Científica:</b> Como prueba de concepto del uso de K-Means en sismología
+                            cuantitativa.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="infobox"
+                style="margin-top: 2rem; border-left: 4px solid var(--accent); background: linear-gradient(90deg, rgba(0,242,255,0.05) 0%, transparent 100%);">
+                <h3 style="color:var(--accent)">Justificación de la Investigación</h3>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 1rem;">
+                    <div>
+                        <h4 style="color: white; font-size: 0.95rem; margin-bottom: 0.5rem;">¿Por qué es relevante?</h4>
+                        <p style="font-size: 0.85rem; line-height: 1.5;">Colombia está ubicada en una zona de alta
+                            complejidad tectónica (Cinturón de Fuego). Contar con una clasificación matemática
+                            automatizada acelera la toma de decisiones en infraestructura y protocolos de evacuación.
+                        </p>
+                    </div>
+                    <div>
+                        <h4 style="color: white; font-size: 0.95rem; margin-bottom: 0.5rem;">¿Qué aporta de nuevo?</h4>
+                        <p style="font-size: 0.85rem; line-height: 1.5;">A diferencia de los mapas tradicionales que
+                            solo pintan puntos donde tembló, este algoritmo "aprende" relaciones ocultas no lineales
+                            entre la profundidad y la magnitud para detectar zonas de alta <b>Severidad Exponencial</b>.
+                        </p>
+                    </div>
+                    <div>
+                        <h4 style="color: white; font-size: 0.95rem; margin-bottom: 0.5rem;">El Riesgo de la Frecuencia
+                        </h4>
+                        <p style="font-size: 0.85rem; line-height: 1.5;">Si el análisis se queda en contar el "número de
+                            sismos", lugares como Bucaramanga parecerían el fin del mundo. La IA nos salvará de ese
+                            sesgo demostrando que <b>frecuencia no equivale a destrucción térmica/energética</b> en la
+                            superficie.</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- METODOLOGÍA -->
+        <section id="metodologia" class="content-section">
+            <span class="tag">Metodología de Trabajo</span>
+            <h2>Estructura del Proyecto: <br><span style="color:var(--accent)">Metodología CRISP-DM</span></h2>
+
+            <div class="grid-3"
+                style="margin-top: 2rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+                <div class="box-border">
+                    <div class="step-num" style="color:var(--accent); font-weight: 800; font-size: 1.2rem;">01</div>
+                    <b class="text-white">Entendimiento</b>
+                    <p class="text-xs text-muted">Definición de objetivos: Identificar zonas de riesgo sísmico mediante
+                        Machine Learning.</p>
+                </div>
+                <div class="box-border" style="border-color: var(--accent);">
+                    <div class="step-num" style="color:var(--accent); font-weight: 800; font-size: 1.2rem;">02</div>
+                    <b class="text-accent">Exploración</b>
+                    <p class="text-xs text-muted">Análisis Exploratorio (EDA) de más de 2,700 registros del SGC.</p>
+                </div>
+                <div class="box-border">
+                    <div class="step-num" style="color:var(--accent); font-weight: 800; font-size: 1.2rem;">03</div>
+                    <b class="text-white">Preparación</b>
+                    <p class="text-xs text-muted">Limpieza de nulos, Feature Engineering y escalado de datos.</p>
+                </div>
+                <div class="box-border">
+                    <div class="step-num" style="color:var(--accent); font-weight: 800; font-size: 1.2rem;">04</div>
+                    <b class="text-white">Modelado</b>
+                    <p class="text-xs text-muted">Entrenamiento de algoritmo K-Means para identificación de clústeres.
+                    </p>
+                </div>
+                <div class="box-border">
+                    <div class="step-num" style="color:var(--accent); font-weight: 800; font-size: 1.2rem;">05</div>
+                    <b class="text-white">Validación</b>
+                    <p class="text-xs text-muted">Pruebas con sismos históricos devastadores (Armenia, Popayán).</p>
+                </div>
+                <div class="box-border">
+                    <div class="step-num" style="color:var(--accent); font-weight: 800; font-size: 1.2rem;">06</div>
+                    <b class="text-white">Visualización</b>
+                    <p class="text-xs text-muted">Despliegue de resultados en un Centro de Comando Táctico.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FASE 2: EDA (VISTAZO GENERAL) -->
+        <section id="eda" class="content-section">
+            <span class="tag">Análisis de Datos (EDA)</span>
+            <h2>Vistazo General a <br><span style="color:var(--accent)">Nuestra Base de Datos</span></h2>
+
+            <div class="grid-stats" style="grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+                <div class="stat-card">
+                    <h4>✔ 2,792</h4>
+                    <span>Total Registros</span>
+                </div>
+                <div class="stat-card">
+                    <h4>187</h4>
+                    <span>Nulos Tratados</span>
+                </div>
+                <div class="stat-card">
+                    <h4>14.8B</h4>
+                    <span>Energía Total (Ml)</span>
+                </div>
+                <div class="stat-card" style="border-left-color: var(--danger);">
+                    <h4 style="color:var(--danger)">6.4 Ml</h4>
+                    <span>Evento más Energético</span>
+                </div>
+                <div class="stat-card">
+                    <h4>0.82%</h4>
+                    <span>Eventos Alta Magnitud</span>
+                </div>
+                <div class="stat-card">
+                    <h4>94.1%</h4>
+                    <span>Concentración (Nido)</span>
+                </div>
+            </div>
+
+            <div class="infobox highlight-card" style="border-left-color: var(--accent); margin-top: 1.5rem;">
+                <h3 style="color:var(--accent); font-size:1.3rem;">Origen de los Datos y Variables</h3>
+                <p>Nuestra materia prima proviene directamente del catálogo de sismos históricos del Servicio Geológico
+                    Colombiano (SGC). Para este modelo, hemos extraído y filtrado las siguientes características
+                    instrumentales clave:</p>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1rem;">
+                    <ul style="margin-left: 1.5rem; color: #ccc; font-size: 0.9rem; line-height: 1.6;">
+                        <li><b>Latitud y Longitud:</b> Coordenadas espaciales exactas.</li>
+                        <li><b>Profundidad (km):</b> Distancia vertical del hipocentro.</li>
+                    </ul>
+                    <ul style="margin-left: 1.5rem; color: #ccc; font-size: 0.9rem; line-height: 1.6;">
+                        <li><b>Magnitud (Ml/Mw):</b> Energía liberada en el evento.</li>
+                        <li><b>RMS (sec):</b> Error cuadrático de la traza sísmica.</li>
+                    </ul>
+                </div>
+                <div style="margin-top: 1.5rem; text-align: center;">
+                    <a href="https://sgc.gov.co/sismos" target="_blank" class="nav-btn"
+                        style="display: inline-flex; justify-content: center; background: rgba(0, 242, 255, 0.1); border-color: var(--accent); color: white; width: auto; padding: 0.6rem 2rem;">
+                        ⬇️ Descargar Catálogo Oficial SGC (Portal Web)
+                    </a>
+                </div>
+            </div>
+
+            <!-- Gráficos Interactivos EDA -->
+            <div style="margin-top: 2rem;">
+                <h3 style="color:var(--accent); font-size:1.4rem; margin-bottom: 1rem;">Visores Analíticos Interactivos
+                </h3>
+
+                <div class="grid-2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                    <!-- Gráfico 1 -->
+                    <div class="infobox highlight-card" style="margin-bottom: 0;">
+                        <h4 style="color: white; margin-bottom: 0.5rem;">Energía Total por Región (Anual)</h4>
+                        <p style="font-size: 0.85rem; color: #aaa;">Las barras animadas muestran la energía tectónica
+                            total liberada cada año.</p>
+                        <div class="viewer-box viewer-glow" style="height: 350px; margin-top: 0.5rem;">
+                            <iframe src="graficos/51_energia_por_ano.html"></iframe>
+                        </div>
+                    </div>
+
+                    <!-- Gráfico 2 -->
+                    <div class="infobox highlight-card" style="margin-bottom: 0; border-left-color:#FF003C;">
+                        <h4 style="color: #FF003C; margin-bottom: 0.5rem;">Línea Temporal de Severidad</h4>
+                        <p style="font-size: 0.85rem; color: #aaa;">Usa el selector superior o la barra inferior para
+                            interactuar con el *Zoom* histórico.</p>
+                        <div class="viewer-box viewer-glow-danger" style="height: 350px; margin-top: 0.5rem;">
+                            <iframe src="graficos/52_linea_temporal_zoom.html"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 style="margin-top: 3rem; border-top: 1px solid var(--border); padding-top: 2rem;">Metodología del
+                <br><span style="color:var(--accent)">Análisis de Datos</span>
+            </h2>
+
+            <div class="infobox highlight-card card-yellow mt-2" id="corazon-ia">
+                <h3 style="color:var(--accent); font-size:1.5rem;">¿Por qué Severidad Tectónica en vez de Escala
+                    Richter?</h3>
+                <p style="font-size: 1.0rem; line-height: 1.6; color: #FFF;">La Escala de Richter tradicional es
+                    problemática para una Inteligencia Artificial. Para nosotros, un sismo de 4.0 a 5.0 es leve, pero un
+                    salto de 6.0 a 7.0 representa energía destructiva multiplicada por 32. Sin embargo, matemáticamente,
+                    la distancia entre esos números sigue siendo la misma: "1.0". Al usar Richter, la IA era "ciega" a
+                    la destrucción.</p>
+
+                <div
+                    style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; align-items: start;">
+
+                    <!-- MITAD IZQUIERDA: GRÁFICO SÚPER REDUCIDO -->
+                    <div
+                        style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 12px; border: 1px solid rgba(255,189,0,0.2);">
+                        <div class="viewer-box"
+                            style="height: 380px; width: 100%; border: none; overflow: hidden; border-radius: 8px;">
+                            <iframe src="graficos/37_grafico_severidad_exponencial.html"
+                                style="width: 100%; height: 100%; border: none; pointer-events: none;"
+                                scrolling="no"></iframe>
+                        </div>
+                        <ul
+                            style="font-size: 0.8rem; color: #aaa; margin-top: 10px; padding: 0; display: flex; flex-direction: column; gap: 5px; list-style: none; text-align: center;">
+                            <li><b>4.0:</b> Susto momentáneo | <b>6.0:</b> Daño estructural real | <b>7.5+:</b>
+                                Destrucción masiva</li>
+                        </ul>
+                    </div>
+
+                    <!-- MITAD DERECHA: EXPLICACIÓN DE LÍNEAS -->
+                    <div
+                        style="display: flex; flex-direction: column; justify-content: center; font-size: 0.9rem; line-height: 1.6; color: #ddd;">
+                        <div
+                            style="background: rgba(255,255,255,0.05); border-left: 4px solid #888; padding: 12px; border-radius: 0 8px 8px 0; margin-bottom: 15px;">
+                            <b style="color:#aaa; font-size:1rem; display:block; margin-bottom:5px;">-- Línea Punteada:
+                                Escala de Richter --</b>
+                            Representa la magnitud original de la base de datos oficial. Como puedes observar, es una
+                            línea <b>recta y continua</b>. Si le entregamos esta métrica a la IA, evaluará un sismo
+                            catastrófico (7.0) con la misma urgencia y proporción que un simple temblor de fondo (4.0).
+                        </div>
+
+                        <div
+                            style="background: rgba(255,189,0,0.05); border-left: 4px solid #ffbd00; padding: 12px; border-radius: 0 8px 8px 0;">
+                            <b style="color:#ffbd00; font-size:1rem; display:block; margin-bottom:5px;">— Línea
+                                Amarilla: Severidad Artificial —</b>
+                            Esta es la solución que creamos (<code>np.exp(M / 1.5)</code>). Fíjate cómo al principio se
+                            mantiene plana silenciando el "ruido". Pero observa <b>el codo violento que hace después de
+                                5.5</b>: la curva se dispara verticalmente. Así, la IA aprende a asustarse
+                            matemáticamente y prioriza el verdadero riesgo de destrucción.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="infobox highlight-card" style="border-left-color: #ffbd00; margin-top: 1.5rem;">
+                <h3 style="color:#ffbd00; font-size:1.3rem;">Estrategia de Agrupamiento</h3>
+                <p>Una vez los datos estuvieron imputados y estandarizados, definimos el enfoque analítico. No usamos un
+                    modelo supervisado (donde le decimos a la IA qué es peligroso y qué no), porque estaríamos
+                    replicando el sesgo humano. Optamos por un enfoque <b>No Supervisado</b>:</p>
+                <div style="margin-top: 1rem; border-left: 2px solid rgba(255,255,255,0.2); padding-left: 1rem;">
+                    <p style="font-size: 0.95rem; margin-bottom: 0;">Dejamos que los algoritmos de <i>Machine
+                            Learning</i> descubrieran por sí mismos la topología del riesgo, basándose puramente en la
+                        métrica compuesta de <strong>Severidad Tectónica Exponencial</strong> calculada previamente.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FASE 3: PREPARACION (EL LABORATORIO) -->
+        <section id="prep" class="content-section">
+            <span class="tag">La Limpieza</span>
+            <h2>Preparando los datos: <br><span style="color:var(--accent)">Quitar la basura</span></h2>
+
+            <p>Antes de entrenar a la IA, tuvimos que limpiar los datos. No queremos que la máquina aprenda de errores o
+                de sismos que pasaron en otros países. Aquí está nuestra auditoría de calidad:</p>
+
+            <!-- EXTRACCIÓN DE DATOS: Muestra del Dataset -->
+            <div class="infobox mt-2" style="margin-bottom: 1.5rem; overflow-x: auto;">
+                <h3 style="color: white; margin-bottom: 0.5rem;">Muestra Cruda del Dataset (SGC)</h3>
+                <p style="font-size: 0.85rem; color: #aaa;">Antes de transformar la energía, así lucen los registros
+                    sísmicos puros que alimentan al sistema:</p>
+                <table
+                    style="width: 100%; text-align: left; border-collapse: collapse; margin-top: 1rem; font-size: 0.8rem; color: #ccc;">
+                    <thead>
+                        <tr style="border-bottom: 1px solid var(--border); color: var(--accent);">
+                            <th style="padding: 8px;">Fecha (Time)</th>
+                            <th style="padding: 8px;">Latitud</th>
+                            <th style="padding: 8px;">Longitud</th>
+                            <th style="padding: 8px;">Profundidad</th>
+                            <th style="padding: 8px;">Magnitud (Ml)</th>
+                            <th style="padding: 8px;">Región / Lugar</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr
+                            style="border-bottom: 1px solid rgba(255,255,255,0.05); background: rgba(255,255,255,0.02);">
+                            <td style="padding: 8px;">2023-08-17 17:04:49</td>
+                            <td style="padding: 8px;">4.425</td>
+                            <td style="padding: 8px;">-73.506</td>
+                            <td style="padding: 8px;">30 km</td>
+                            <td style="padding: 8px;"><b style="color:var(--danger)">6.1</b></td>
+                            <td style="padding: 8px;">El Calvario, Meta</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                            <td style="padding: 8px;">2015-03-10 20:55:00</td>
+                            <td style="padding: 8px;">6.815</td>
+                            <td style="padding: 8px;">-73.125</td>
+                            <td style="padding: 8px;">161 km</td>
+                            <td style="padding: 8px;"><b style="color:var(--gold)">6.4</b></td>
+                            <td style="padding: 8px;">Los Santos, Santander</td>
+                        </tr>
+                        <tr
+                            style="border-bottom: 1px solid rgba(255,255,255,0.05); background: rgba(255,255,255,0.02);">
+                            <td style="padding: 8px;">2019-12-24 19:03:00</td>
+                            <td style="padding: 8px;">3.284</td>
+                            <td style="padding: 8px;">-74.175</td>
+                            <td style="padding: 8px;">25 km</td>
+                            <td style="padding: 8px;"><b style="color:var(--danger)">6.0</b></td>
+                            <td style="padding: 8px;">Mesetas, Meta</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 8px;">2017-08-16 23:23:00</td>
+                            <td style="padding: 8px;">6.804</td>
+                            <td style="padding: 8px;">-73.181</td>
+                            <td style="padding: 8px;">163 km</td>
+                            <td style="padding: 8px;">5.1</td>
+                            <td style="padding: 8px;">Zapatoca, Santander</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- CUADRO SUMMARY DE FEATURE ENGINEERING -->
+            <div class="grid-stats"
+                style="grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; margin-bottom: 2rem;">
+                <div class="stat-card" style="border-left-color: var(--accent);">
+                    <h4 style="color:var(--accent)">Exponencial</h4>
+                    <span>Transformación</span>
+                </div>
+                <div class="stat-card">
+                    <h4>Severidad</h4>
+                    <span>Nueva Variable</span>
+                </div>
+                <div class="stat-card">
+                    <h4>x3.0</h4>
+                    <span>Factor de Peso</span>
+                </div>
+                <div class="stat-card">
+                    <h4>KNN Imputer</h4>
+                    <span>Tratamiento Nulos</span>
+                </div>
+                <div class="stat-card">
+                    <h4>RobustScaler</h4>
+                    <span>Escalado Tectónico</span>
+                </div>
+                <div class="stat-card">
+                    <h4>IQR</h4>
+                    <span>Filtro Outliers</span>
+                </div>
+            </div>
+
+            <!-- EXPLICACIÓN GRÁFICA DEL NACIMIENTO DE LA SEVERIDAD -->
+            <div class="infobox highlight-card" style="border-left-color: #ffbd00; margin-bottom: 2.5rem;">
+                <h3 style="color:#ffbd00; font-size:1.4rem; text-transform: uppercase;">Por qué la IA necesita
+                    'Severidad' y no 'Escala Richter'</h3>
+                <p style="color:#FFF;">La escala de Richter tradicional (línea punteada) engaña al aprendizaje de
+                    máquina porque crece muy lento en el papel, pero en la vida real la energía se multiplica x32 por
+                    cada grado.
+                    Nuestra IA no entendía por qué un sismo de 6.4 (Los Santos) a veces causaba menos pánico que
+                    uno de 6.1 (El Calvario) que destruye casas.
+                    Para arreglar esta "ceguera matemática", exponenciamos la Magnitud:
+                    <b><code>np.exp(M / 1.5)</code></b>.
+                    Creamos la nueva variable <b>Severidad Tectónica</b> (línea sólida amarilla) y le dimos un
+                    multiplicador de peso <b>x3.0</b> para forzar a la IA a priorizar el potencial destructivo real
+                    sobre la simple profundidad.
+                </p>
+
+                <div style="display: grid; grid-template-columns: 1fr 300px; gap: 1.5rem; margin-top: 1.5rem;">
+                    <div style="display: flex; flex-direction: column;">
+                        <div class="viewer-box" style="height: 280px; width: 100%;">
+                            <iframe src="graficos/53_magnitud_vs_energia.html"></iframe>
+                        </div>
+                        <div
+                            style="font-size: 0.85rem; color: #aaa; margin-top: 10px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 8px;">
+                            <b style="color:#ffbd00;">Convención del Gráfico:</b><br>
+                            <b>Eje Horizontal (X):</b> Magnitud Original (Escala de Richter).<br>
+                            <b>Eje Vertical (Y):</b> Unidades de "Severidad Tectónica" (Energía interpretada por la
+                            IA).<br>
+                            <i>Nota:</i> Observa cómo después de Magnitud 5.0, la curva amarilla se dispara
+                            verticalmente, enseñándole a la IA el umbral del verdadero peligro.
+                        </div>
+                    </div>
+
+                    <div class="infobox"
+                        style="margin: 0; background: rgba(255,189,0,0.05); border-left: 3px solid #ffbd00;">
+                        <h4 style="color:#ffbd00; margin-bottom: 0.8rem; font-size: 0.9rem;">Diccionario de Variables
+                        </h4>
+                        <ul style="list-style: none; padding: 0; font-size: 0.8rem; color: #bbb; line-height: 1.5;">
+                            <li style="margin-bottom: 0.8rem;"><b style="color:white;">Lat/Long:</b> Firma espacial del
+                                evento.</li>
+                            <li style="margin-bottom: 0.8rem;"><b style="color:white;">Profundidad:</b> Capa tectónica
+                                afectada (0-200km).</li>
+                            <li style="margin-bottom: 0.8rem;"><b style="color:#ffbd00;">Severidad:</b> Energía
+                                exponencial (Métrica vital de Riesgo).</li>
+                            <li style="margin-bottom: 0.8rem;"><b style="color:white;">RMS:</b> Calidad de la traza
+                                instrumental.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ESPACIO PARA MÁS ANÁLISIS SI ES NECESARIO -->
+
+            <div class="infobox highlight-card card-cyan mt-2">
+                <h3>⚖️ Estandarización y Preparación Tectónica</h3>
+                <p class="text-sm text-muted">Antes de alimentar la Inteligencia Artificial, los datos debían hablar el
+                    mismo idioma matemático. Un grado de Latitud no se puede comparar directamente con un kilómetro de
+                    Profundidad. Para esto aplicamos técnicas de <i>Machine Learning Preprocessing</i>:</p>
+                <div class="grid-3 mt-1" style="grid-template-columns: 1fr 1fr;">
+                    <div class="box-border" style="background: rgba(0,0,0,0.5); border-color: rgba(0,245,255,0.2);">
+                        <b class="text-white text-sm">🧩 Imputación Inteligente (KNN)</b>
+                        <p class="text-xs text-muted mt-1 mb-0">La base de datos oficial tenía vacíos (datos nulos) en
+                            mediciones críticas como el RMS. En lugar de borrar esos sismos o rellenarlos con ceros,
+                            utilizamos el algoritmo <b>K-Nearest Neighbors (KNN Imputer)</b>. La máquina analizó los
+                            sismos "vecinos" más similares para deducir y rellenar los datos faltantes con altísima
+                            precisión.</p>
+                    </div>
+                    <div class="box-border card-yellow" style="margin-bottom:0;">
+                        <b class="text-yellow text-sm">📐 RobustScaler (Escudo Anti-Outliers)</b>
+                        <p class="text-xs text-muted mt-1 mb-0">Dado que identificamos terremotos masivos ("Cisnes
+                            Negros") que actuarían como ruido estadístico extremo, no usamos el típico StandardScaler.
+                            En su lugar, aplicamos un <b>RobustScaler</b> basado en el Rango Intercuartílico (IQR). Esto
+                            permitió estandarizar las diferencias abismales entre profundidad (km) y magnitud (energía)
+                            sin que los grandes sismos corrompieran el centroide basal del algoritmo.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="infobox" style="margin-top: 2rem;">
+                <h3>Relaciones Clave: ¿Cómo se conectan los datos?</h3>
+                <p>En lugar de una gráfica compleja, aquí te resumimos las 3 verdades químicas que la IA aprendió:</p>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem;">
+                    <div
+                        style="background: var(--glass); padding: 1rem; border-radius: 15px; border: 1px solid var(--border);">
+                        <h4 style="color:var(--accent); font-size: 0.9rem;">1. Fuerza vs Profundidad</h4>
+                        <p style="font-size: 0.8rem; margin-top: 0.5rem;">Descubrimos que no importa qué tan profundo
+                            sea un sismo, su fuerza (magnitud) es independiente. El peligro puede estar a cualquier
+                            nivel.</p>
+                    </div>
+                    <div
+                        style="background: var(--glass); padding: 1rem; border-radius: 15px; border: 1px solid var(--border);">
+                        <h4 style="color:var(--accent); font-size: 0.9rem;">2. El Mapa del Riesgo</h4>
+                        <p style="font-size: 0.8rem; margin-top: 0.5rem;">La ubicación (donde ocurre) está muy amarrada
+                            a la zona. Cada región del país tiene sus propios "pisos" de actividad.</p>
+                    </div>
+                    <div
+                        style="background: var(--glass); padding: 1rem; border-radius: 15px; border: 1px solid var(--border);">
+                        <h4 style="color:var(--accent); font-size: 0.9rem;">3. Silencio del Tiempo</h4>
+                        <p style="font-size: 0.8rem; margin-top: 0.5rem;">El tiempo no influye en la fuerza. Esto nos
+                            dice que los desastres no siguen un calendario, sino patrones físicos geológicos.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FASE 4: MODELADO -->
+        <section id="modelado" class="content-section">
+            <span class="tag">Inteligencia Artificial</span>
+            <h2>Fase 4: <span style="color:var(--accent)">Modelado Inteligente</span></h2>
+            <p style="margin-bottom: 1.5rem;">En esta Fase 4, presentamos una breve introducción al modelo
+                desarrollado.
+                Para este proceso, se aplicaron las <b>variables energéticas</b> (centradas en nuestra métrica
+                propia de
+                <b>Severidad</b>),
+                con un algoritmo que agrupa las observaciones según su <b>similitud</b> intrínseca en un espacio
+                multidimensional.
+                <br><br><b>Estandarización Avanzada (RobustScaler):</b> "Las variables fueron estandarizadas para
+                evitar
+                sesgos debido a diferencias de escala."
+                Como la Profundidad se mide en kilómetros (0-200), la Magnitud en logaritmos (0-7) y las coordenadas
+                en
+                grados,
+                sin este proceso la IA ignoraría la energía frente a la distancia geográfica. Usamos
+                <b>RobustScaler</b>
+                para asegurar que
+                los valores extremos (sismos atípicos) no distorsionen el aprendizaje de la máquina.
+            </p>
+
+            <div class="infobox" style="border-left-color: var(--accent); margin-top: 1rem;">
+                <h4>¿Cómo hallamos cada clúster?</h4>
+                <p class="text-xs">El algoritmo <b>K-Means</b> no solo miró el mapa; escaneó cada punto en un
+                    espacio de
+                    <b>4 dimensiones</b>
+                    (Latitud, Longitud, Profundidad y nuestra variable propia: <b>Severidad</b>). La IA "viajó" a
+                    través
+                    de los datos buscando
+                    densidades y cercanías matemáticas hasta identificar las 4 familias naturales de sismicidad en
+                    Colombia. No es solo donde tiembla,
+                    es <b>cómo</b> se comporta la energía en ese punto exacto.
+                </p>
+            </div>
+
+            <div class="grid-stats" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 2rem;">
+                <div class="stat-card" style="border-left-color: var(--accent);">
+                    <h4 style="color:var(--accent)">K-Means</h4>
+                    <span>Algoritmo Usado</span>
+                </div>
+                <div class="stat-card">
+                    <h4>0.4430</h4>
+                    <span>Silhouette Score</span>
+                </div>
+                <div class="stat-card">
+                    <h4>Inercia</h4>
+                    <span>Métrica de Codo</span>
+                </div>
+            </div>
+
+            <div class="infobox" style="margin-top: 2rem; border-left-color: var(--accent);">
+                <h3 style="color:var(--accent); font-size: 1.5rem;">Buscando el Número Mágico</h3>
+                <p>¿Cómo supo la IA que debía separar a Colombia en 4 familias? Usamos el <b>Método del Codo</b>.
+                    Este proceso iterativo pone a prueba entre 1 y 10 grupos (k). Para cada partición, el algoritmo suma
+                    las distancias o errores numéricos entre los sismos y el centroide de su propia familia; a este
+                    error acumulado lo llamamos <b>Inercia</b>.
+                    El objetivo es hallar el punto exacto de la curva donde el error cae bruscamente formando un "codo".
+                    Más allá de este punto, subdividir más la información ya no proporciona valor matemático
+                    significativo, revelándonos así la cantidad natural y óptima de divisiones que ocultan los datos.
+                </p>
+                <div
+                    style="background: white; padding: 15px; border-radius: 15px; display: flex; flex-direction: column; align-items: center; justify-content: center; margin-top: 1.5rem; width: 100%; box-sizing: border-box;">
+                    <img src="graficos/13_optimizacion_k.png" style="height: 180px; width: auto; object-fit: contain;">
+                    <div
+                        style="font-size: 0.85rem; color: #555; margin-top: 15px; text-align: center; border-top: 1px solid #eee; padding-top: 10px; width: 100%;">
+                        <b>Convención del Gráfico:</b><br>
+                        <b>Eje Horizontal (X):</b> Número de Clústeres Evaluados (`k`).<br>
+                        <b>Eje Vertical (Y):</b> Inercia (Nivel de error o suma de distancias al cuadrado).
+                    </div>
+                </div>
+                <p
+                    style="color:var(--accent); font-weight: bold; font-size: 1.6rem; text-align: center; margin-top: 1rem;">
+                    Resultado Óptimo: K=4</p>
+            </div>
+
+            <div class="infobox">
+                <h3>El Entrenamiento: Identificando las 4 Familias</h3>
+                <p>La IA clasificó los sismos en 4 prioridades de severidad pura. Aquí tienes la guía para entender
+                    el
+                    significado de cada color en nuestros mapas:</p>
+                <div class="priority-grid mt-1">
+                    <!-- P1 ROJO -->
+                    <div class="p-card p1-card">
+                        <div class="p-icon p1-icon"></div>
+                        <div>
+                            <b class="p-title p1-text">Prioridad 1 (P1)<br>Superficiales de Alta Energía</b>
+                            <p class="p-desc"><b>Amenaza Destructiva Real.</b> Sismos a menos de 40km con
+                                <b>Severidad</b> masiva.
+                                Representan zonas donde la energía viaja sin filtros a las ciudades.
+                                <br><i class="p-verd p1-text">Interpretación: Focos de alta letalidad.</i>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- P2 NARANJA -->
+                    <div class="p-card p2-card">
+                        <div class="p-icon p2-icon"></div>
+                        <div>
+                            <b class="p-title p2-text">Prioridad 2 (P2)<br>Transición Tectónica</b>
+                            <p class="p-desc"><b>Riesgo Estructural.</b> Sismos de profundidad media y magnitud
+                                considerable.
+                                Alineados con las fallas principales de las cordilleras.
+                                <br><i class="p-verd p2-text">Interpretación: Puntos de estrés geológico activo.</i>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- P3 AMARILLO -->
+                    <div class="p-card p3-card">
+                        <div class="p-icon p3-icon"></div>
+                        <div>
+                            <b class="p-title p3-text">Prioridad 3 (P3)<br>Nido Santandereano</b>
+                            <p class="p-desc"><b>Frecuencia sin Peligro.</b> Sismos profundos localizados (~150km).
+                                Aunque son los más seguidos, su energía se disipa en el manto.
+                                <br><i class="p-verd p3-text">Interpretación: Central de ruido profundo.</i>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- P4 CIAN -->
+                    <div class="p-card p4-card">
+                        <div class="p-icon p4-icon"></div>
+                        <div>
+                            <b class="p-title p4-text">Prioridad 4 (P4)<br>Microsismicidad Base</b>
+                            <p class="p-desc"><b>Ruido Estadístico.</b> El "latir" diario de la tierra. Magnitudes
+                                minúsculas
+                                que no representan riesgo y sirven para mapear la geometría base.
+                                <br><i class="p-verd p4-text">Interpretación: Energía de fondo inofensiva.</i>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="viewer-container">
+                <!-- Referencia de Colores FLOTANTE -->
+                <div class="floating-legend">
+                    <div class="color-item">
+                        <div class="color-swatch p1-icon"></div>
+                        <div class="color-title">P1: Crítico</div>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-swatch p2-icon"></div>
+                        <div class="color-title">P2: Medio</div>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-swatch p3-icon"></div>
+                        <div class="color-title">P3: Nidos</div>
+                    </div>
+                    <div class="color-item">
+                        <div class="color-swatch p4-icon"></div>
+                        <div class="color-title">P4: Base</div>
+                    </div>
+                </div>
+
+                <div class="viewer-box viewer-glow" style="height: 500px; margin-top: 0;">
+                    <iframe src="graficos/30_mapa_definitivo_post_eda.html"></iframe>
+                </div>
+            </div>
+
+            <div class="infobox" style="margin-top:2rem; border-left: 4px solid var(--gold);">
+                <p><b>Veredicto del Modelo:</b> Hemos pasado de ver puntos estáticos a tener un <b>Escáner Tectónico
+                        Ponderado por IA</b>. Al transformar la magnitud en energía exponencial, forzamos al
+                    algoritmo a
+                    descubrir qué clústeres son en verdad una amenaza letal (P1 Rojo), ignorando el ruido
+                    geográfico.
+                </p>
+            </div>
+        </section>
+
+        <section id="especifico" class="content-section">
+            <span class="tag">Análisis Crítico & Hallazgos</span>
+            <h2>Hallazgos Estratégicos:<br><span style="color:var(--accent)">La Inteligencia de la Energía
+                    Sísmica</span></h2>
+            <p style="margin-bottom: 2rem;">El presente análisis, fundamentado en la transformación de magnitudes
+                raw hacia métricas de <b>Severidad Exponencial</b>, ha revelado patrones críticos que desafían la
+                interpretación tradicional de la sismicidad en Colombia:</p>
+
+            <div class="grid-stats" style="grid-template-columns: 1fr; gap: 2rem;">
+                <!-- 1. Paradoja Frecuencia vs Energía -->
+                <div class="infobox highlight-card" style="border-left-color: var(--accent); margin-bottom: 0;">
+                    <h3 style="color:var(--accent); font-size:1.4rem;">1. La Paradoja de Frecuencia vs. Energía
+                        Liberada</h3>
+                    <p>Uno de los hallazgos más contundentes es la desarticulación entre la <b>frecuencia de
+                            eventos</b> y el <b>riesgo real</b>. Mientras que zonas como el Nido Sísmico de
+                        Bucaramanga presentan la mayor densidad de registros (máxima frecuencia), el modelo IA los
+                        clasificó consistentemente como <b>Prioridad 3 (Ruido Profundo)</b>.</p>
+                    <p style="color:white; font-style:italic; margin-top:0.5rem;">Veredicto: El número de sismos no
+                        es un indicador de peligro; la energía que logra alcanzar la superficie sí lo es.</p>
+                </div>
+
+                <!-- 2. Cisnes Negros -->
+                <div class="infobox highlight-card" style="border-left-color: #00F5FF; margin-bottom: 0;">
+                    <h3 style="color:#00F5FF; font-size:1.4rem;">2. Dominancia de Eventos Extremos (Cisnes Negros)
+                    </h3>
+                    <p>El análisis detectó una concentración energética masiva en un porcentaje minúsculo de
+                        eventos. Aplicando la relación exponencial entre magnitud y energía, se descubrió que un
+                        solo evento de <b>Magnitud 7.0</b> libera más energía que <b>mil eventos de Magnitud 5.0</b>
+                        combinados.</p>
+                    <div class="viewer-box viewer-glow-accent" style="height: 450px; margin-top: 1.5rem;">
+                        <iframe src="graficos/35_grafico_de_la_verdad.html"></iframe>
+                    </div>
+                </div>
+
+                <!-- 3. Resultados 4D -->
+                <div class="infobox highlight-card" style="border-left-color: var(--gold); margin-bottom: 0;">
+                    <h3 style="color:var(--gold); font-size:1.4rem;">3. El Veredicto del Modelo K-Means
+                        (Agrupamiento 4D)</h3>
+                    <p>Al integrar la <b>Severidad</b> como cuarta dimensión (junto a Latitud, Longitud y
+                        Profundidad), el algoritmo identificó 4 familias sismotectónicas naturales, separando
+                        implacablemente los focos de letalidad (P1 Rojo) del latido geológico diario (P4 Cian).</p>
+                </div>
+
+                <!-- 4. Anomalía 2016 -->
+                <div class="infobox highlight-card" style="border-left-color: #A0FE00; margin-bottom: 0;">
+                    <h3 style="color:#A0FE00; font-size:1.4rem;">4. Anomalías Energéticas Temporales (Caso 2016)
+                    </h3>
+                    <p>Mediante el análisis de series temporales, el modelo identificó que el año <b>2016</b> no fue
+                        anómalo en cantidad de sismos, pero sí en <b>concentración energética</b>. Se liberó más de
+                        100 veces la energía promedio anual en eventos específicos, un hallazgo que el conteo
+                        humano habría pasado por alto.</p>
+                </div>
+
+                <!-- 5. Validación Armenia/Popayán -->
+                <div class="infobox highlight-card" style="border-left-color: var(--danger); margin-bottom: 0;">
+                    <h3 style="color:var(--danger); font-size:1.4rem;">5. Validación Histórica: Memoria Algorítmica
+                    </h3>
+                    <p>Al someter al modelo a datos de sismos históricos (<b>Armenia y Popayán</b>) sin etiquetas
+                        previas, la IA los clasificó de forma inmediata e implacable como <b>Prioridad 1</b>. Esto
+                        valida la robustez de la métrica de Severidad calculada.</p>
+                    <div class="viewer-box viewer-glow-danger" style="height: 450px; margin-top: 1.5rem;">
+                        <iframe src="graficos/34_veredicto_IA_historico.html"></iframe>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- EL MANIFIESTO DEL PROYECTO -->
+            <div class="manifest-box mt-2">
+                <h2>El Objetivo Cumplido</h2>
+                <p class="text-white text-sm">Este proyecto nació como un experimento de Ciencia de Datos para
+                    mapear
+                    terremotos, pero evolucionó hacia la construcción de un <b>Escáner Tectónico de Riesgo Asistido
+                        por
+                        Machine Learning</b>.</p>
+                <p class="text-muted text-xs mt-1">Probamos empíricamente que la geografía plana no salva vidas; la
+                    medición algorítmica de la energía sí lo hace. Al forzar la ponderación de la <i>Severidad
+                        Exponencial</i> mediante K-Means y escalar matemáticamente la amenaza, nuestra IA ahora
+                    puede
+                    actuar como el cerebro primario para un <b>Sistema de Alerta Priorizado en Colombia</b>,
+                    permitiendo
+                    a los servicios de rescate ignorar el ruido estadístico profundo y enfocar el 100% de los
+                    recursos
+                    logísticos en los verdaderos epicentros catastróficos.</p>
+            </div>
+        </section>
+
+        <!-- FASE 6: VISUALIZACION FINAL -->
+        <section id="viz" class="content-section">
+            <span class="tag">Centro de Mando</span>
+            <h2>Fase 6: <span style="color:var(--accent)">Centro de Mando Dual V.4.0</span></h2>
+            <p>Hemos integrado dos perspectivas para el análisis: una operacional para respuesta rápida
+                y una analítica
+                para estudio profundo.</p>
+
+            <!-- La leyenda ahora es global y flotante dentro de los visores del Centro de Mando -->
+
+
+            <div class="tab-container" style="margin-top: 6rem;"> <!-- Bajado aún más para dar aire -->
+                <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                    <button class="tab-btn active" onclick="switchViz('operativo', this)">📡 Visión
+                        Operativa</button>
+                    <button class="tab-btn" onclick="switchViz('analitico', this)">🔬 Visión
+                        Analítica</button>
+                </div>
+
+                <div id="viz-operativo" class="viz-frame active">
+                    <div class="infobox" style="margin-bottom: 2rem;">
+                        <h3 style="color:var(--accent); margin-bottom: 1rem;">Análisis de Campo</h3>
+                        <p style="font-size: 1rem; line-height: 1.6;">Esta vista está optimizada para la
+                            <b>detección visual inmediata</b> de clusters de riesgo en tiempo real.
+                            Utiliza
+                            nuestra IA para separar el ruido estadístico de la amenaza latente.
+                        </p>
+                        <div style="display: flex; gap: 2rem; margin-top: 1rem;">
+                            <ul style="font-size: 0.9rem; color: #aaa; padding-left: 1.2rem;">
+                                <li><b>Crema:</b> Acumulación de energía crítica.</li>
+                                <li><b>Rojo Oscuro:</b> Frecuencia rítmica de eventos.</li>
+                                <li><b>Punto Neón:</b> Alerta de prioridad máxima.</li>
+                            </ul>
+                            <div class="stat-card"
+                                style="padding: 1rem; background: rgba(255,189,0,0.05); min-width: 200px;">
+                                <h3 style="font-size: 0.75rem; letter-spacing: 1px;">SEVERIDAD MÁX</h3>
+                                <div class="value" style="font-size: 1.5rem; color: var(--accent);">56.2
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nueva Barra de Controles Operativos -->
+                    <div class="viz-controls">
+                        <div class="layer-group">
+                            <button class="layer-btn active" onclick="switchOperationalLayer('full', this)">Vista de
+                                Mando</button>
+                            <button class="layer-btn" onclick="switchOperationalLayer('heat', this)">Energía
+                                IA</button>
+                            <button class="layer-btn" onclick="switchOperationalLayer('freq', this)">Pura
+                                Frecuencia</button>
+                            <button class="layer-btn" onclick="switchOperationalLayer('markers', this)">Solo
+                                Alertas</button>
+                        </div>
+
+                        <div class="static-legend">
+                            <div class="color-item">
+                                <div class="color-swatch" style="background: #FFFDD0; border: 1px solid #ddd;">
+                                </div>
+                                <div class="color-title">Energía</div>
+                            </div>
+                            <div class="color-item">
+                                <div class="color-swatch" style="background: #4B0000; border: 1px solid #666;">
+                                </div>
+                                <div class="color-title">Frecuencia</div>
+                            </div>
+                            <div class="color-item">
+                                <div class="color-swatch"
+                                    style="background: #FF0000; box-shadow: 0 0 10px #FF0000; border-radius: 50%;">
+                                </div>
+                                <div class="color-title">Alerta IA</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="viewer-box large viewer-glow" style="height: 850px;">
+                        <iframe src="graficos/33_monitor_operativo_full.html"></iframe>
+                    </div>
+                </div>
+
+                <div id="viz-analitico" class="viz-frame" style="display: none;">
+                    <div class="infobox" style="margin-bottom: 2rem;">
+                        <h3 style="color:cyan; margin-bottom: 1rem;">Visión Predictiva</h3>
+                        <p style="font-size: 1rem; line-height: 1.6;">Esta vista despliega el modelo de
+                            <b>Clasificación Multidimensional</b>. La IA ha agrupado los sismos no solo
+                            por su
+                            lugar, sino por su firma energética completa.
+                        </p>
+                        <div style="display: flex; gap: 3rem; margin-top: 1.5rem; align-items: flex-start;">
+                            <div class="priority-legend-compact">
+                                <div class="color-item"
+                                    style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                                    <div class="color-swatch p1-icon"
+                                        style="width:12px; height:12px; border-radius:50%;"></div>
+                                    <span style="font-size: 0.9rem; color: #eee;">P1: Crítico
+                                        (Destructivo)</span>
+                                </div>
+                                <div class="color-item"
+                                    style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                                    <div class="color-swatch p2-icon"
+                                        style="width:12px; height:12px; border-radius:50%;"></div>
+                                    <span style="font-size: 0.9rem; color: #eee;">P2: Alerta
+                                        Media</span>
+                                </div>
+                            </div>
+                            <div class="priority-legend-compact">
+                                <div class="color-item"
+                                    style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                                    <div class="color-swatch p3-icon"
+                                        style="width:12px; height:12px; border-radius:50%;"></div>
+                                    <span style="font-size: 0.9rem; color: #eee;">P3: Nidos
+                                        Profundos</span>
+                                </div>
+                                <div class="color-item" style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <div class="color-swatch p4-icon"
+                                        style="width:12px; height:12px; border-radius:50%;"></div>
+                                    <span style="font-size: 0.9rem; color: #eee;">P4: Sismicidad
+                                        Base</span>
+                                </div>
+                            </div>
+                            <div class="stat-card" style="padding: 1rem; border-left-color: cyan; min-width: 180px;">
+                                <h3 style="font-size: 0.75rem;">SHILHOUETTE SCORE</h3>
+                                <div class="value" style="font-size: 1.5rem; color: cyan;">0.443</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="viewer-container">
+                        <div class="viewer-box large viewer-glow-accent" style="height: 850px;">
+                            <iframe src="graficos/32_dashboard_pro_interactivo.html"></iframe>
+                        </div>
+                    </div>
+                    <p style="font-size: 0.85rem; color: #666; margin-top: 1rem;">Optimizado para
+                        investigadores:
+                        incluye volumetría de datos y distribuciones de probabilidad.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FASE 7: CONCLUSIONES -->
+        <section id="conclusiones" class="content-section">
+            <span class="tag">Fase 7: Despliegue y Síntesis Analítica</span>
+            <h2>Discusión y <br><span style="color:var(--accent)">Conclusiones Estructurales</span></h2>
+
+            <div class="grid-stats" style="margin-top: 2rem; display: flex; flex-direction: column; gap: 1.5rem;">
+                <div class="infobox highlight-card card-cyan">
+                    <h3>01. Diferenciación Estructural y Dinámica Energética</h3>
+                    <p style="font-size: 0.95rem; line-height: 1.7; text-align: justify; margin-bottom: 0;">
+                        La partición geométrica del hiperespacio por parte del K-Means revela una estratificación
+                        tectónica no homogénea, donde el gradiente de energía y la profundidad actúan como tensores
+                        determinantes de la separación. Los clústeres no representan meras agrupaciones geográficas,
+                        sino regímenes de disipación de estrés fundamentalmente distintos. La rígida ortogonalidad
+                        observada entre el grupo hiper-severo (Prioridad 1) y la nube de sismicidad volumétrica de fondo
+                        demuestra que el sistema cortical regional no transiciona mediante un espectro continuo, sino
+                        que experimenta rupturas críticas asimétricas al superar umbrales físicos de resistencia al
+                        cizallamiento.
+                    </p>
+                </div>
+
+                <div class="infobox highlight-card card-yellow">
+                    <h3>02. Heterogeneidad Sistémica y Patrones Ocultos de Transición</h3>
+                    <p style="font-size: 0.95rem; line-height: 1.7; text-align: justify; margin-bottom: 0;">
+                        La hiper-concentración de carga destructiva dentro de focos polarizados desvela dinámicas de
+                        nucleación imperceptibles bajo enfoques espaciales estocásticos. Las fronteras inter-clúster no
+                        muestran bordes difusos, lo que sugiere marcados contrastes reológicos en la litosfera; no
+                        obstante, la persistencia de enjambres intermedios (Prioridad 2) insinúa la presencia de frentes
+                        de transferencia de estrés asismo-génico. Esta dimensionalidad multidimensional logra
+                        diseccionar la señal tectónica destructiva del ruido geomorfológico, exponiendo cómo áreas de
+                        aparente estabilidad estadística suelen ocultar sumideros de energía letal finamente localizados
+                        y temporalmente no-estacionarios.
+                    </p>
+                </div>
+
+                <div class="infobox highlight-card card-danger">
+                    <h3>03. Limitaciones Epistemológicas del Modelo Isotrópico</h3>
+                    <p style="font-size: 0.95rem; line-height: 1.7; text-align: justify; margin-bottom: 0;">
+                        Pese a la resolución taxonómica probada empíricamente, la proyección de métodos de agrupamiento
+                        euclidiano sobre fenómenos geofísicos asume inherentemente esfericidad espacial y varianza
+                        uniforme, constituyendo una abstracción heurística fuerte frente a propagaciones de ondas
+                        anisotrópicas. El modelo encapsula las leyes de atenuación inelástica, la directividad focal de
+                        falla y las propiedades termomecánicas del manto oscuro. Adicionalmente, al prescindir de
+                        ecuaciones diferenciales acopladas a la fricción de estado, el algoritmo suministra un
+                        diagnóstico fenomenológico riguroso del daño estructural estático, pero abstrae las complejas
+                        trayectorias caóticas de pre-ruptura requeridas para un marco verdaderamente pronóstico de la
+                        cinemática cortical.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <script src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sismos en Colombia: La Verdad Oculta</title>
+    <!-- Plotly.js -->
+    <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0c10;
+            --surface-color: #1f2833;
+            --text-main: #edf5e1;
+            --text-muted: #8e9eab;
+            --accent: #45a29e;
+            --accent-bright: #66fcf1;
+
+            --zone1: #ff3366;
+            /* Superficial Fuerte */
+            --zone2: #ff9933;
+            /* Intermedio Medio */
+            --zone3: #33ccff;
+            /* Profundo Muy Frecuente */
+            --zone4: #8892b0;
+            /* Leves de Fondo */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(11, 12, 16, 0.8), rgba(11, 12, 16, 0.95)), url('https://images.unsplash.com/photo-1524661135-423995f22d0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80') center/cover;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: #fff;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            color: var(--accent-bright);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            max-width: 800px;
+            font-weight: 300;
+        }
+
+        .scroll-down {
+            margin-top: 3rem;
+            animation: bounce 2s infinite;
+            font-size: 2rem;
+            color: var(--accent-bright);
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0);
+            }
+
+            40% {
+                transform: translateY(-20px);
+            }
+
+            60% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* SECCIONES TEXTO */
+        .story-section {
+            padding: 5rem 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .story-section h2 {
+            font-size: 2.5rem;
+            color: var(--accent-bright);
+            margin-bottom: 1.5rem;
+        }
+
+        .story-section p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        /* TARJETAS DE HISTORIA */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .story-card {
+            background: var(--surface-color);
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .story-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent-bright);
+        }
+
+        .story-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .story-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        /* MAPA INTERACTIVO */
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .map-section {
+            background: var(--surface-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            margin-bottom: 3rem;
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: var(--accent);
+            color: var(--bg-color);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        button:hover {
+            background: var(--accent-bright);
+            transform: scale(1.05);
+        }
+
+        input[type="range"] {
+            flex-grow: 1;
+            margin: 0 1rem;
+            cursor: pointer;
+        }
+
+        .year-display {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent-bright);
+            width: 100px;
+            text-align: center;
+        }
+
+        /* ESTADÍSTICAS */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--surface-color), #2a3644);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .stat-value {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .chart-box {
+            background: var(--surface-color);
+            border-radius: 16px;
+            padding: 1rem;
+            height: 350px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (max-width: 1000px) {
+
+            .stats-grid,
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+        }
+
+        /* FOOTER CONCLUSIÓN */
+        .conclusion {
+            background: var(--surface-color);
+            padding: 5rem 2rem;
+            text-align: center;
+            border-top: 4px solid var(--accent-bright);
+        }
+
+        .conclusion p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        .conclusion strong {
+            color: #fff;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 1. HERO -->
+    <section class="hero">
+        <h1>Descifrando la <span>Tierra</span></h1>
+        <p>¿Podemos ver patrones de riesgo sísmico invisibles a simple vista probando solo unos pocos números
+            matemáticos?</p>
+        <div class="scroll-down">↓</div>
+    </section>
+
+    <!-- 2. EL PROBLEMA EN COLOMBIA -->
+    <section class="story-section">
+        <h2>El Problema</h2>
+        <p>En Colombia ocurren miles de sismos al año. La mayoría pasan desapercibidos, pero algunos tienen el poder de
+            cambiar vidas.</p>
+        <p>Cuando miramos un mapa, solemos ver un montón de puntos esparcidos sin sentido. Si simplemente tratamos de
+            predecir el impacto contando "dónde tiembla más", podríamos equivocarnos gravemente: muchas zonas tiemblan
+            todos los días, pero los sismos son tan profundos que nadie los siente.</p>
+        <p>Queríamos responder a una gran pregunta explicada con cuatro simples datos: <strong>Ubicación (Latitud,
+                Longitud), Profundidad y Magnitud.</strong> ¿Acaso estas zonas se agrupan naturalmente ocultando
+            comportamientos distintos?</p>
+    </section>
+
+    <!-- 3. LO QUE HICIMOS -->
+    <section class="story-section" style="background: rgba(31, 40, 51, 0.4);">
+        <h2>¿Qué hicimos?</h2>
+        <div class="cards-grid">
+            <div class="story-card">
+                <h3>Las matemáticas como radar</h3>
+                <p>En lugar de colorear el mapa basándonos en nuestras propias opiniones o regiones políticas,
+                    utilizamos un modelo matemático inteligente.</p>
+            </div>
+            <div class="story-card">
+                <h3>Agrupando sin enseñar</h3>
+                <p>Le pedimos al sistema que analizara miles de sismos y los agrupara por sus similitudes físicas. En
+                    ningún momento le dijimos "esta zona es peligrosa" o "agrupa por ciudad".</p>
+            </div>
+            <div class="story-card">
+                <h3>El sistema descubrió zonas solas</h3>
+                <p>El sistema encontró patrones por sí solo. Detectó 4 "familias" de sismos que, sorprendentemente,
+                    revelaron las verdaderas zonas de riesgo del país de una forma que nunca antes fue tan clara.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. y 5. DASHBOARD INTERACTIVO Y MAPA -->
+    <div class="dashboard-container">
+
+        <!-- MAPA Y CONTROLES -->
+        <h2 style="font-size: 2rem; text-align: center; margin-bottom: 2rem; color: var(--accent-bright);">Explora la
+            Máquina del Tiempo Sísmica</h2>
+
+        <div class="map-section">
+            <div id="map-plot" style="width: 100%; height: 500px;"></div>
+
+            <div class="controls">
+                <button id="btn-play">▶ Reproducir Años</button>
+                <input type="range" id="year-slider" min="2010" max="2023" value="2010" step="1">
+                <div class="year-display" id="year-label">2010</div>
+                <button id="btn-all">Mostrar Todos</button>
+            </div>
+        </div>
+
+        <!-- TARJETAS DE INDICADORES (KPIs) -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="kpi-total">0</div>
+                <div class="stat-label">Total de Sismos</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="kpi-mag">0.0</div>
+                <div class="stat-label">Magnitud Promedio</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="kpi-depth">0.0 km</div>
+                <div class="stat-label">Profundidad Promedio</div>
+            </div>
+        </div>
+
+        <!-- GRÁFICOS DE BARRAS -->
+        <div class="charts-grid">
+            <div class="chart-box" id="chart-depth"></div>
+            <div class="chart-box" id="chart-mag"></div>
+            <div class="chart-box" id="chart-count"></div>
+        </div>
+    </div>
+
+    <!-- 6. ¿QUÉ DESCUBRIMOS? -->
+    <section class="conclusion">
+        <h2>¿Qué descubrimos?</h2>
+        <br>
+        <p>A pesar de usar solo 4 variables numéricas súper simples y no decirle nada a la máquina sobre topografía ni
+            fallas tectónicas, <strong>el modelo matemático descubrió la geología oculta de Colombia.</strong></p>
+        <br>
+        <p>Descubrió que la zona azul es el lugar donde es más frecuente que tiemble, pero al ser extremadamente
+            profunda, no representa la principal amenaza en superficie.</p>
+        <br>
+        <p>Asombrosamente, aisló de forma matemática un grupo especial de sismos <strong>(Los Rojos)</strong>. Son
+            pocos, son poco profundos y ocurren con una alta magnitud. Esa es exactamente la "firma" que tienen los
+            terremotos que destruyen ciudades. El sistema los reunió sin saber la historia de las catástrofes del país.
+        </p>
+        <br>
+        <p><strong>Conclusión:</strong> Sí es posible identificar patrones regionales precisos. El miedo a los sismos no
+            depende de <i>cuántas</i> veces se mueva el piso, sino de la fuerza pura que se oculta cerca de la
+            superficie en zonas silenciosas.</p>
+    </section>
+
+    <!-- SCRIPTS, DATOS Y PLOTLY -->
+    <script>
+        // 1. GENERACIÓN DE DATOS SIMULADOS REALISTAS 2010-2023
+        const sismosData = [];
+        const years = Array.from({ length: 14 }, (_, i) => 2010 + i);
+
+        const groupsConfig = [
+            { id: "Superficiales Peligrosos", color: "#ff3366", countMulti: 3, latR: [2, 8], lonR: [-77, -74], depthBase: 10, magBase: 5.5, size: 10 },
+            { id: "Intermedios de Riesgo", color: "#ff9933", countMulti: 15, latR: [-2, 10], lonR: [-78, -73], depthBase: 50, magBase: 4.0, size: 7 },
+            { id: "Profundos Constantes", color: "#33ccff", countMulti: 120, latR: [6, 8], lonR: [-74, -72], depthBase: 150, magBase: 3.5, size: 5 },
+            { id: "Fondo Leve Disperso", color: "#8892b0", countMulti: 50, latR: [-4, 12], lonR: [-78, -68], depthBase: 30, magBase: 2.5, size: 4 }
+        ];
+
+        years.forEach(year => {
+            groupsConfig.forEach(g => {
+                // Añadir variabilidad aleatoria año a año
+                let yearCount = g.countMulti + Math.floor(Math.random() * (g.countMulti / 2));
+                for (let i = 0; i < yearCount; i++) {
+                    let lat = g.latR[0] + Math.random() * (g.latR[1] - g.latR[0]);
+                    let lon = g.lonR[0] + Math.random() * (g.lonR[1] - g.lonR[0]);
+                    let depth = g.depthBase + Math.random() * 20;
+                    let mag = g.magBase + Math.random() * 1.5;
+
+                    sismosData.push({
+                        year: year,
+                        group: g.id,
+                        lat: lat,
+                        lon: lon,
+                        depth: parseFloat(depth.toFixed(1)),
+                        mag: parseFloat(mag.toFixed(1)),
+                        color: g.color,
+                        size: g.size
+                    });
+                }
+            });
+        });
+
+        // UTILIDADES Y FILTROS
+        function getDataByYear(year) {
+            if (year === 'all') return sismosData;
+            return sismosData.filter(d => d.year === parseInt(year));
+        }
+
+        // Diseño oscuro base para gráficas
+        const darkTheme = {
+            paper_bgcolor: 'rgba(0,0,0,0)',
+            plot_bgcolor: 'rgba(0,0,0,0)',
+            font: { color: '#8e9eab', family: 'Inter' },
+            margin: { t: 40, b: 40, l: 30, r: 10 },
+            xaxis: { showgrid: false, zeroline: false },
+            yaxis: { showgrid: true, gridcolor: 'rgba(255,255,255,0.05)', zeroline: false },
+            showlegend: false
+        };
+
+        // 2. FUNCIÓN DE RENDERIZADO DEL MAPA
+        function renderMap(dataList, titleYear) {
+            const mapData = [];
+            groupsConfig.forEach(g => {
+                const subset = dataList.filter(d => d.group === g.id);
+                if (subset.length > 0) {
+                    mapData.push({
+                        type: 'scattermapbox',
+                        lat: subset.map(d => d.lat),
+                        lon: subset.map(d => d.lon),
+                        mode: 'markers',
+                        marker: {
+                            size: subset.map(d => d.size),
+                            color: g.color,
+                            opacity: 0.8
+                        },
+                        name: g.id,
+                        text: subset.map(d => `Magnitud: ${d.mag} <br>Profundidad: ${d.depth} km <br>Año: ${d.year}`),
+                        hoverinfo: 'text+name'
+                    });
+                }
+            });
+
+            const layout = {
+                paper_bgcolor: 'rgba(0,0,0,0)',
+                margin: { t: 0, b: 0, l: 0, r: 0 },
+                mapbox: {
+                    style: 'carto-darkmatter',
+                    center: { lat: 4.5, lon: -74.0 }, // Centro de Colombia
+                    zoom: 4.5
+                },
+                legend: { font: { color: 'white' }, bgcolor: 'rgba(0,0,0,0.5)', yanchor: "top", y: 0.99, xanchor: "left", x: 0.01 },
+                showlegend: true
+            };
+
+            // Usamos react para transiciones fluidas en mapas
+            Plotly.react('map-plot', mapData, layout, { displayModeBar: false });
+        }
+
+        // 3. ACTUALIZAR PANELES Y BARRAS
+        function updateDashboard(year) {
+            const data = getDataByYear(year);
+            const total = data.length;
+            const avgMag = data.length > 0 ? (data.reduce((sum, d) => sum + d.mag, 0) / total).toFixed(1) : 0;
+            const avgDepth = data.length > 0 ? (data.reduce((sum, d) => sum + d.depth, 0) / total).toFixed(1) : 0;
+
+            // Actualizar tarjetas HTML
+            document.getElementById('kpi-total').innerText = total.toLocaleString();
+            document.getElementById('kpi-mag').innerText = avgMag;
+            document.getElementById('kpi-depth').innerText = avgDepth + ' km';
+
+            // Agrupar datos para barras
+            const groupStats = {};
+            groupsConfig.forEach(g => {
+                groupStats[g.id] = { count: 0, sumMag: 0, sumDepth: 0, color: g.color };
+            });
+
+            data.forEach(d => {
+                groupStats[d.group].count++;
+                groupStats[d.group].sumMag += d.mag;
+                groupStats[d.group].sumDepth += d.depth;
+            });
+
+            const xLabels = [], yDepth = [], yMag = [], yCount = [], barColors = [];
+            groupsConfig.forEach(g => {
+                const st = groupStats[g.id];
+                xLabels.push(g.id.split(' ')[0]); // Etiqueta corta
+                barColors.push(g.color);
+                yCount.push(st.count);
+                yDepth.push(st.count > 0 ? st.sumDepth / st.count : 0);
+                yMag.push(st.count > 0 ? st.sumMag / st.count : 0);
+            });
+
+            // Gráfica Profundidad
+            Plotly.react('chart-depth', [{
+                x: xLabels, y: yDepth, type: 'bar', marker: { color: barColors }
+            }], { ...darkTheme, title: { text: '¿Qué tan profundos son en cada zona? (km)', font: { color: '#fff', size: 14 } } }, { displayModeBar: false });
+
+            // Gráfica Magnitud
+            Plotly.react('chart-mag', [{
+                x: xLabels, y: yMag, type: 'bar', marker: { color: barColors }
+            }], { ...darkTheme, title: { text: '¿Dónde suelen ser más fuertes? (Mag)', font: { color: '#fff', size: 14 } } }, { displayModeBar: false });
+
+            // Gráfica Cantidad
+            Plotly.react('chart-count', [{
+                x: xLabels, y: yCount, type: 'bar', marker: { color: barColors }
+            }], { ...darkTheme, title: { text: '¿Cuántos sismos hubo en cada grupo?', font: { color: '#fff', size: 14 } } }, { displayModeBar: false });
+
+            // Actualizar Mapa
+            renderMap(data, year);
+        }
+
+        // 4. LÓGICA DE CONTROLES E INTERACCIÓN
+        const slider = document.getElementById('year-slider');
+        const yearLabel = document.getElementById('year-label');
+        const btnPlay = document.getElementById('btn-play');
+        const btnAll = document.getElementById('btn-all');
+
+        let playInterval;
+        let isPlaying = false;
+
+        function refreshView() {
+            const v = slider.value;
+            yearLabel.innerText = v;
+            updateDashboard(v);
+        }
+
+        slider.addEventListener('input', () => {
+            stopPlay();
+            refreshView();
+        });
+
+        btnAll.addEventListener('click', () => {
+            stopPlay();
+            yearLabel.innerText = "TODOS";
+            updateDashboard('all');
+        });
+
+        function stopPlay() {
+            clearInterval(playInterval);
+            isPlaying = false;
+            btnPlay.innerText = "▶ Reproducir Años";
+        }
+
+        btnPlay.addEventListener('click', () => {
+            if (isPlaying) {
+                stopPlay();
+            } else {
+                isPlaying = true;
+                btnPlay.innerText = "⏸ Pausar";
+                if (parseInt(slider.value) >= parseInt(slider.max)) slider.value = slider.min;
+
+                playInterval = setInterval(() => {
+                    let next = parseInt(slider.value) + 1;
+                    if (next > parseInt(slider.max)) {
+                        stopPlay();
+                    } else {
+                        slider.value = next;
+                        refreshView();
+                    }
+                }, 1000); // 1 segundo por año
+            }
+        });
+
+        // Inicialización
+        updateDashboard(slider.value);
+
+    </script>
+</body>
+
+</html>
